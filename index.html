@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Workshop Registration</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Tech Workshop Registration</h1>
+    <p class="sub">Fill the form and click Register. Fields marked * are required.</p>
+
+    <!-- We do NOT use a submit button. jQuery sends the data when the Register button is clicked. -->
+    <form id="regForm" novalidate>
+
+      <div class="field">
+        <label for="name">Full name *</label>
+        <input type="text" id="name" name="name" placeholder="Your full name">
+        <span class="error" id="err-name"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address *</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com">
+        <span class="error" id="err-email"></span>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number (10 digits) *</label>
+        <input type="text" id="phone" name="phone" maxlength="10" placeholder="9876543210">
+        <span class="error" id="err-phone"></span>
+      </div>
+
+      <div class="field">
+        <label for="college">College name *</label>
+        <input type="text" id="college" name="college" placeholder="Your college name">
+        <span class="error" id="err-college"></span>
+      </div>
+
+      <div class="field">
+        <label for="department">Department *</label>
+        <select id="department" name="department">
+          <option value="">-- Select department --</option>
+          <option>Computer Science (CSE)</option>
+          <option>Information Science (ISE)</option>
+          <option>Electronics (ECE)</option>
+          <option>Mechanical</option>
+          <option>Civil</option>
+          <option>Other</option>
+        </select>
+        <span class="error" id="err-department"></span>
+      </div>
+
+      <div class="field">
+        <label for="year">Year of study *</label>
+        <select id="year" name="year">
+          <option value="">-- Select year --</option>
+          <option>1st year</option>
+          <option>2nd year</option>
+          <option>3rd year</option>
+          <option>4th year</option>
+        </select>
+        <span class="error" id="err-year"></span>
+      </div>
+
+      <div class="field">
+        <label>Preferred technology *</label>
+        <div class="row">
+          <label class="inline"><input type="radio" name="technology" value="Java"> Java</label>
+          <label class="inline"><input type="radio" name="technology" value="Python"> Python</label>
+          <label class="inline"><input type="radio" name="technology" value="Web Development"> Web Development</label>
+          <label class="inline"><input type="radio" name="technology" value="AI & ML"> AI &amp; ML</label>
+        </div>
+        <span class="error" id="err-technology"></span>
+      </div>
+
+      <div class="field">
+        <label for="reason">Why do you want to attend this workshop? (optional)</label>
+        <textarea id="reason" name="reason" rows="3" maxlength="300" placeholder="Write a few words"></textarea>
+        <span class="count"><span id="charCount">0</span> / 300</span>
+      </div>
+
+      <button type="button" id="submitBtn" class="btn">Register</button>
+      <button type="button" id="resetBtn" class="btn light">Clear</button>
+    </form>
+
+    <!-- The result card from PHP will be shown here -->
+    <div id="result"></div>
+  </div>
+
+  <!-- jQuery first, then our own script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
